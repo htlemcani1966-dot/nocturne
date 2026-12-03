@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hachem Tlem — Portfolio photographie</title>
+<meta name="description" content="Portfolio photographie de Hachem Tlem — série « Nocturne », photographies de nuit.">
+<meta property="og:title" content="Hachem Tlem — Portfolio photographie">
+<meta property="og:description" content="Série « Nocturne » : la ville quand la lumière artificielle prend le relais.">
+<meta property="og:image" content="img/01.jpg">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a09; --bg2:#141210; --ink:#efe9e1; --muted:#9a9187; --line:#2a2622;
+    --amber:#e8a54b; --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;
+      padding:18px clamp(20px,4vw,48px);background:linear-gradient(#0b0a09cc,#0b0a0900);}
+  nav .name{font-family:var(--serif);font-size:18px;letter-spacing:.02em;text-decoration:none}
+  nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;
+        gap:clamp(24px,5vw,80px);padding:110px clamp(20px,6vw,96px) 60px}
+  .hero-text .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:22px}
+  .hero-text h1{font-family:var(--serif);font-weight:300;font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.02em}
+  .hero-text h1 em{font-style:italic;color:var(--amber)}
+  .hero-text p{max-width:34ch;color:var(--muted);margin-top:28px;font-size:17px}
+  .hero-text .cta{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:14px 26px;border:1px solid var(--line);
+        border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.06em;transition:border-color .2s,background .2s}
+  .hero-text .cta:hover{border-color:var(--amber);background:#e8a54b14}
+  .hero-img{justify-self:end;width:min(100%,520px);aspect-ratio:3/4;overflow:hidden;cursor:zoom-in;
+        box-shadow:0 40px 120px -20px #e8a54b33}
+  .hero-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .hero-img:hover img{transform:scale(1.03)}
+  .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;
+        text-transform:uppercase;color:var(--muted)}
+
+  /* sections */
+  section{padding:clamp(60px,10vw,120px) clamp(20px,6vw,96px)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;
+        border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:clamp(28px,5vw,56px)}
+  .section-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,60px);line-height:1}
+  .section-head .meta{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* gallery — masonry */
+  .gallery{columns:3 300px;column-gap:14px}
+  .gallery figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+  .gallery img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s;opacity:0}
+  .gallery img.loaded{opacity:1}
+  .gallery figure:hover img{transform:scale(1.035)}
+  .gallery figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.2em;color:#fff;opacity:0;transition:opacity .3s;text-shadow:0 1px 8px #000}
+  .gallery figure:hover figcaption{opacity:.9}
+
+  /* statement */
+  .statement{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,80px);background:var(--bg2)}
+  .statement h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+  .statement p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,32px);line-height:1.35;max-width:32ch}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .project{text-decoration:none;display:block}
+  .project .thumb{aspect-ratio:4/5;overflow:hidden;background:var(--bg2);position:relative}
+  .project .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .project:hover .thumb img{transform:scale(1.04)}
+  .project .info{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+  .project h4{font-family:var(--serif);font-weight:400;font-size:22px}
+  .project span{color:var(--muted);font-size:13px}
+  .project.soon .thumb{display:grid;place-items:center;border:1px dashed var(--line);background:transparent}
+  .project.soon .thumb p{color:var(--muted);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,7vw,96px);line-height:1}
+  .contact h2 em{color:var(--amber)}
+  .contact p{color:var(--muted);margin:20px auto 34px;max-width:46ch}
+  .contact .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact .links a{padding:13px 24px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;transition:border-color .2s}
+  .contact .links a:hover{border-color:var(--amber)}
+  footer{padding:28px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.1em;border-top:1px solid var(--line)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:#050404f2;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:88svh;object-fit:contain;user-select:none}
+  .lb button{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;font:300 34px/1 var(--sans);padding:18px;opacity:.7}
+  .lb button:hover{opacity:1}
+  .lb .close{top:6px;right:10px}
+  .lb .prev{left:4px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:4px;top:50%;transform:translateY(-50%)}
+  .lb .count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:96px;text-align:left}
+    .hero-img{justify-self:stretch;width:100%;order:-1}
+    .statement{grid-template-columns:1fr}
+    nav ul{gap:14px}
+    .gallery{columns:2 150px;column-gap:8px}
+    .gallery figure{margin-bottom:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="name" href="#top">Hachem Tlem</a>
+  <ul>
+    <li><a href="#serie">Série</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text reveal">
+    <div class="kicker">Projet photographique · 2026</div>
+    <h1>Noc<em>turne</em></h1>
+    <p>La ville quand le soleil se retire et que la lumière artificielle prend le relais — lampadaires, façades, routes vides. Une série de 13 images.</p>
+    <a class="cta" href="#serie">Voir la série <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-img reveal" data-index="0">
+    <img src="img/01.jpg" alt="Nocturne — image de couverture : route de nuit vue depuis le tableau de bord" fetchpriority="high">
+  </div>
+  <div class="scroll-hint">Défiler</div>
+</header>
+
+<section id="serie">
+  <div class="section-head reveal">
+    <h2>La série</h2>
+    <div class="meta">Nocturne · 13 photographies</div>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="statement">
+  <h3 class="reveal">Note d'intention</h3>
+  <p class="reveal">Photographier la nuit, c'est accepter de ne montrer qu'une partie du monde : ce que la lumière choisit d'éclairer. Chaque image isole un fragment — un mur, une voiture, un arbre — rendu étrange par l'obscurité qui l'entoure.</p>
+</section>
+
+<section id="projets">
+  <div class="section-head reveal">
+    <h2>Projets</h2>
+    <div class="meta">Tous les travaux</div>
+  </div>
+  <div class="projects" id="projects"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="reveal">Travaillons <em>ensemble</em></h2>
+  <p class="reveal">Pour une collaboration, une exposition ou un tirage, écris-moi.</p>
+  <div class="links reveal">
+    <a href="https://drive.google.com/drive/folders/1ZyspTCcxSAuruWk0rKIIGK3VBysPQaeG" target="_blank" rel="noopener">Images en haute définition ↗</a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Hachem Tlem — Tous droits réservés</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse">
+  <button class="close" aria-label="Fermer">×</button>
+  <button class="prev" aria-label="Précédente">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Suivante">›</button>
+  <div class="count"></div>
+</div>
+
+<script>
+/* ===== Pour ajouter un projet : copie un bloc dans PROJECTS ===== */
+const SERIES = Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0'));
+const PROJECTS = [
+  { title:"Nocturne", year:"2026", cover:"thumbs/01.jpg", link:"#serie" },
+  // { title:"Nouveau projet", year:"2027", cover:"img/xx.jpg", link:"https://..." },
+  { soon:true, title:"Prochain projet", year:"Bientôt" }
+];
+
+const g = document.getElementById('gallery');
+SERIES.forEach((n,i)=>{
+  const f = document.createElement('figure');
+  f.className='reveal'; f.dataset.index=i;
+  f.innerHTML = `<img src="img/${n}.jpg" loading="lazy" decoding="async" alt="Nocturne — photographie ${i+1}"><figcaption>${n} / ${SERIES.length}</figcaption>`;
+  const im=f.querySelector('img'); im.onload=()=>im.classList.add('loaded'); if(im.complete) im.classList.add('loaded');
+  g.appendChild(f);
+});
+
+const p = document.getElementById('projects');
+PROJECTS.forEach(pr=>{
+  const a=document.createElement('a');
+  a.className='project reveal'+(pr.soon?' soon':'');
+  if(!pr.soon) a.href=pr.link;
+  a.innerHTML = pr.soon
+    ? `<div class="thumb"><p>À venir</p></div><div class="info"><h4>${pr.title}</h4><span>${pr.year}</span></div>`
+    : `<div class="thumb"><img src="${pr.cover}" loading="lazy" alt="${pr.title}"></div><div class="info"><h4>${pr.title}</h4><span>${pr.year}</span></div>`;
+  p.appendChild(a);
+});
+
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* lightbox */
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), cnt=lb.querySelector('.count');
+let cur=0;
+function show(i){cur=(i+SERIES.length)%SERIES.length;lbImg.src=`img/${SERIES[cur]}.jpg`;lbImg.alt=`Nocturne — photographie ${cur+1}`;cnt.textContent=`${cur+1} / ${SERIES.length}`}
+function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('[data-index]').forEach(el=>el.addEventListener('click',()=>open(+el.dataset.index)));
+lb.querySelector('.close').onclick=close;
+lb.querySelector('.prev').onclick=e=>{e.stopPropagation();show(cur-1)};
+lb.querySelector('.next').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x0=null;
+lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null});
+</script>
+</body>
+</html>
