@@ -79,6 +79,7 @@
   .project .info{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
   .project h4{font-family:var(--serif);font-weight:400;font-size:22px}
   .project span{color:var(--muted);font-size:13px}
+  .project .badge{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#0b0a09cc;color:var(--ink);padding:5px 10px;border-radius:999px}
   .project.soon .thumb{display:grid;place-items:center;border:1px dashed var(--line);background:transparent}
   .project.soon .thumb p{color:var(--muted);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 
@@ -159,7 +160,7 @@
 <section id="projets">
   <div class="section-head reveal">
     <h2>Projects</h2>
-    <div class="meta">5 projects</div>
+    <div class="meta">12 projects</div>
   </div>
   <div class="projects" id="projects"></div>
 </section>
@@ -186,14 +187,23 @@
 <script>
 /* ===== To add a project, copy a block in PROJECTS ===== */
 const SERIES = Array.from({length:13},(_,i)=>({src:`img/${String(i+1).padStart(2,'0')}.jpg`, cap:`Little Fires, photograph ${i+1}`}));
+const D = n => Array.from({length:n},(_,i)=>`project-draft--${String(i+1).padStart(2,'0')}`);
 const PROJECTS = [
-  { title:"Little Fires", sub:"Finding Warmth in Ifrane's Cold Nights", cover:"thumbs/01.jpg", link:"#serie" },
-  { title:"Fill the Frame", sub:"Ceiling", cover:"thumbs/fill-the-frame.jpg", src:"img/fill-the-frame.jpg" },
-  { title:"Chasing Creeping Natural Light", sub:"The Visitor", cover:"thumbs/the-visitor.jpg", src:"img/the-visitor.jpg" },
-  { title:"Out of Space", sub:"The Event Horizon", cover:"thumbs/the-event-horizon.jpg", src:"img/the-event-horizon.jpg" },
-  { title:"Meaningful Place", sub:"Yearly Refuge", cover:"thumbs/yearly-refuge.jpg", src:"img/yearly-refuge.jpg" }
+  { title:"Little Fires", sub:"Finding Warmth in Ifrane's Cold Nights", cover:"01", link:"#serie", count:13 },
+  { title:"On the Way", sub:"Pause on the Way", imgs:[["on-the-way--pause-on-the-way","Pause on the Way"]] },
+  //DRAFT { title:"Project Draft", sub:"Little Fires, first selection", imgs:D(36).map((f,i)=>[f,`Photograph ${i+1}`]) },
+  { title:"Meaningful Place", sub:"Yearly Refuge", imgs:[["yearly-refuge","Yearly Refuge"]] },
+  { title:"Fill the Frame", sub:"Ceiling", imgs:[["fill-the-frame","Ceiling"]] },
+  { title:"Staged", sub:"The Waiting Game", imgs:[["staged-final--the-waiting-game","The Waiting Game"],["staged-final--process-1","Behind the scenes 1"],["staged-final--process-2","Behind the scenes 2"],["staged-final--process-3","Behind the scenes 3"],["staged-final--process-4","Behind the scenes 4"]] },
+  { title:"Reflections", sub:"Lucid Symmetry", imgs:[["reflections--lucid-symmetry","Lucid Symmetry"]] },
+  { title:"Staged Narrative", sub:"Nowhere Fast", imgs:[["staged-narrative--nowhere-fast","Nowhere Fast"]] },
+  { title:"One Light Source", sub:"Temporal Pause", imgs:[["one-light-source--temporal-pause","Temporal Pause"]] },
+  { title:"Chasing Creeping Natural Light", sub:"The Visitor", imgs:[["the-visitor","The Visitor"]] },
+  { title:"Out of Space", sub:"The Event Horizon", imgs:[["the-event-horizon","The Event Horizon"]] },
+  { title:"Self Portrait", sub:"Between Two Worlds", imgs:[["self-portrait--between-two-worlds","Between Two Worlds"]] },
+  { title:"Negative Space", sub:"The Pure Witness, Subsumed", imgs:[["negative-space--the-pure-witness","The Pure Witness"],["negative-space--subsumed","Subsumed"]] }
 ];
-const SINGLES = PROJECTS.filter(p=>p.src).map(p=>({src:p.src, cap:`${p.title}, ${p.sub}`}));
+PROJECTS.forEach(p=>{ if(p.imgs){ p.list=p.imgs.map(([f,c])=>({src:`img/${f}.jpg`, cap:`${p.title}  ·  ${c}`})); p.cover=p.imgs[0][0]; p.count=p.imgs.length; } });
 
 const g = document.getElementById('gallery');
 SERIES.forEach((s,i)=>{
@@ -211,8 +221,9 @@ PROJECTS.forEach(pr=>{
   const a=document.createElement('a');
   a.className='project reveal';
   a.href=pr.link||'#';
-  a.innerHTML = `<div class="thumb"><img src="${pr.cover}" loading="lazy" alt="${pr.title}, ${pr.sub}"></div><div class="info"><h4>${pr.title}</h4><span>${pr.sub}</span></div>`;
-  if(pr.src) a.onclick=e=>{e.preventDefault();open(SINGLES,SINGLES.findIndex(s=>s.src===pr.src))};
+  const badge = pr.count>1 ? `<em class="badge">${pr.count} photos</em>` : '';
+  a.innerHTML = `<div class="thumb"><img src="thumbs/${pr.cover}.jpg" loading="lazy" alt="${pr.title}, ${pr.sub}">${badge}</div><div class="info"><h4>${pr.title}</h4><span>${pr.sub}</span></div>`;
+  if(pr.list) a.onclick=e=>{e.preventDefault();open(pr.list,0)};
   p.appendChild(a);
 });
 
@@ -226,7 +237,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), cnt=lb.querySelector('.count');
 let list=SERIES, cur=0;
 function show(i){cur=(i+list.length)%list.length;lbImg.src=list[cur].src;lbImg.alt=list[cur].cap;
-  cnt.textContent = list===SERIES ? `${cur+1} / ${list.length}` : list[cur].cap}
+  const nav=list.length>1;
+  lb.querySelector('.prev').style.display=lb.querySelector('.next').style.display=nav?'':'none';
+  cnt.textContent = list===SERIES ? `${cur+1} / ${list.length}` : list[cur].cap + (nav?`  ·  ${cur+1} / ${list.length}`:'')}
 function open(l,i){list=l;show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
 function close(){lb.classList.remove('open');document.body.style.overflow=''}
 lb.querySelector('.close').onclick=close;
