@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hachem Tlem — Portfolio photographie</title>
-<meta name="description" content="Portfolio photographie de Hachem Tlem — série « Nocturne », photographies de nuit.">
-<meta property="og:title" content="Hachem Tlem — Portfolio photographie">
+<title>Hachem Tlem, portfolio photographie</title>
+<meta name="description" content="Portfolio photographie de Hachem Tlem : la série Nocturne et d'autres projets.">
+<meta property="og:title" content="Hachem Tlem, portfolio photographie">
 <meta property="og:description" content="Série « Nocturne » : la ville quand la lumière artificielle prend le relais.">
 <meta property="og:image" content="img/01.jpg">
 <meta name="theme-color" content="#0b0a09">
@@ -55,7 +55,7 @@
   .section-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,60px);line-height:1}
   .section-head .meta{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 
-  /* gallery — masonry */
+  /* gallery masonry */
   .gallery{columns:3 300px;column-gap:14px}
   .gallery figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
   .gallery img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s;opacity:0}
@@ -100,7 +100,7 @@
   .lb .close{top:6px;right:10px}
   .lb .prev{left:4px;top:50%;transform:translateY(-50%)}
   .lb .next{right:4px;top:50%;transform:translateY(-50%)}
-  .lb .count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted)}
+  .lb .count{white-space:nowrap;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:var(--muted)}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -132,11 +132,11 @@
   <div class="hero-text reveal">
     <div class="kicker">Projet photographique · 2026</div>
     <h1>Noc<em>turne</em></h1>
-    <p>La ville quand le soleil se retire et que la lumière artificielle prend le relais — lampadaires, façades, routes vides. Une série de 13 images.</p>
+    <p>La ville quand le soleil se retire et que la lumière artificielle prend le relais : lampadaires, façades, routes vides. Une série de 13 images.</p>
     <a class="cta" href="#serie">Voir la série <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="hero-img reveal" data-index="0">
-    <img src="img/01.jpg" alt="Nocturne — image de couverture : route de nuit vue depuis le tableau de bord" fetchpriority="high">
+  <div class="hero-img reveal" >
+    <img src="img/01.jpg" alt="Nocturne, image de couverture : route de nuit vue depuis le tableau de bord" fetchpriority="high">
   </div>
   <div class="scroll-hint">Défiler</div>
 </header>
@@ -151,13 +151,13 @@
 
 <section class="statement">
   <h3 class="reveal">Note d'intention</h3>
-  <p class="reveal">Photographier la nuit, c'est accepter de ne montrer qu'une partie du monde : ce que la lumière choisit d'éclairer. Chaque image isole un fragment — un mur, une voiture, un arbre — rendu étrange par l'obscurité qui l'entoure.</p>
+  <p class="reveal">Photographier la nuit, c'est accepter de ne montrer qu'une partie du monde : ce que la lumière choisit d'éclairer. Chaque image isole un fragment, un mur, une voiture, un arbre, rendu étrange par l'obscurité qui l'entoure.</p>
 </section>
 
 <section id="projets">
   <div class="section-head reveal">
     <h2>Projets</h2>
-    <div class="meta">Tous les travaux</div>
+    <div class="meta">5 projets</div>
   </div>
   <div class="projects" id="projects"></div>
 </section>
@@ -166,11 +166,11 @@
   <h2 class="reveal">Travaillons <em>ensemble</em></h2>
   <p class="reveal">Pour une collaboration, une exposition ou un tirage, écris-moi.</p>
   <div class="links reveal">
-    <a href="https://drive.google.com/drive/folders/1ZyspTCcxSAuruWk0rKIIGK3VBysPQaeG" target="_blank" rel="noopener">Images en haute définition ↗</a>
+    <a href="https://drive.google.com/drive/folders/15JFrTMsEh6t6j3O5QYw6hhuNBaoKWOa5" target="_blank" rel="noopener">Images en haute définition ↗</a>
   </div>
 </section>
 
-<footer>© <span id="y"></span> Hachem Tlem — Tous droits réservés</footer>
+<footer>© <span id="y"></span> Hachem Tlem. Tous droits réservés</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse">
   <button class="close" aria-label="Fermer">×</button>
@@ -182,30 +182,34 @@
 
 <script>
 /* ===== Pour ajouter un projet : copie un bloc dans PROJECTS ===== */
-const SERIES = Array.from({length:13},(_,i)=>String(i+1).padStart(2,'0'));
+const SERIES = Array.from({length:13},(_,i)=>({src:`img/${String(i+1).padStart(2,'0')}.jpg`, cap:`Nocturne, photographie ${i+1}`}));
 const PROJECTS = [
-  { title:"Nocturne", year:"2026", cover:"thumbs/01.jpg", link:"#serie" },
-  // { title:"Nouveau projet", year:"2027", cover:"img/xx.jpg", link:"https://..." },
-  { soon:true, title:"Prochain projet", year:"Bientôt" }
+  { title:"Nocturne", sub:"Série de 13 images", cover:"thumbs/01.jpg", link:"#serie" },
+  { title:"Fill the Frame", sub:"Plafond", cover:"thumbs/fill-the-frame.jpg", src:"img/fill-the-frame.jpg" },
+  { title:"Chasing Creeping Natural Light", sub:"The Visitor", cover:"thumbs/the-visitor.jpg", src:"img/the-visitor.jpg" },
+  { title:"Out of Space", sub:"The Event Horizon", cover:"thumbs/the-event-horizon.jpg", src:"img/the-event-horizon.jpg" },
+  { title:"Meaningful Place", sub:"Yearly Refuge", cover:"thumbs/yearly-refuge.jpg", src:"img/yearly-refuge.jpg" }
 ];
+const SINGLES = PROJECTS.filter(p=>p.src).map(p=>({src:p.src, cap:`${p.title}, ${p.sub}`}));
 
 const g = document.getElementById('gallery');
-SERIES.forEach((n,i)=>{
+SERIES.forEach((s,i)=>{
   const f = document.createElement('figure');
-  f.className='reveal'; f.dataset.index=i;
-  f.innerHTML = `<img src="img/${n}.jpg" loading="lazy" decoding="async" alt="Nocturne — photographie ${i+1}"><figcaption>${n} / ${SERIES.length}</figcaption>`;
+  f.className='reveal';
+  f.innerHTML = `<img src="${s.src}" loading="lazy" decoding="async" alt="${s.cap}"><figcaption>${String(i+1).padStart(2,'0')} / ${SERIES.length}</figcaption>`;
   const im=f.querySelector('img'); im.onload=()=>im.classList.add('loaded'); if(im.complete) im.classList.add('loaded');
+  f.onclick=()=>open(SERIES,i);
   g.appendChild(f);
 });
+document.querySelector('.hero-img').onclick=()=>open(SERIES,0);
 
 const p = document.getElementById('projects');
 PROJECTS.forEach(pr=>{
   const a=document.createElement('a');
-  a.className='project reveal'+(pr.soon?' soon':'');
-  if(!pr.soon) a.href=pr.link;
-  a.innerHTML = pr.soon
-    ? `<div class="thumb"><p>À venir</p></div><div class="info"><h4>${pr.title}</h4><span>${pr.year}</span></div>`
-    : `<div class="thumb"><img src="${pr.cover}" loading="lazy" alt="${pr.title}"></div><div class="info"><h4>${pr.title}</h4><span>${pr.year}</span></div>`;
+  a.className='project reveal';
+  a.href=pr.link||'#';
+  a.innerHTML = `<div class="thumb"><img src="${pr.cover}" loading="lazy" alt="${pr.title}, ${pr.sub}"></div><div class="info"><h4>${pr.title}</h4><span>${pr.sub}</span></div>`;
+  if(pr.src) a.onclick=e=>{e.preventDefault();open(SINGLES,SINGLES.findIndex(s=>s.src===pr.src))};
   p.appendChild(a);
 });
 
@@ -217,11 +221,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* lightbox */
 const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), cnt=lb.querySelector('.count');
-let cur=0;
-function show(i){cur=(i+SERIES.length)%SERIES.length;lbImg.src=`img/${SERIES[cur]}.jpg`;lbImg.alt=`Nocturne — photographie ${cur+1}`;cnt.textContent=`${cur+1} / ${SERIES.length}`}
-function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
+let list=SERIES, cur=0;
+function show(i){cur=(i+list.length)%list.length;lbImg.src=list[cur].src;lbImg.alt=list[cur].cap;
+  cnt.textContent = list===SERIES ? `${cur+1} / ${list.length}` : list[cur].cap}
+function open(l,i){list=l;show(i);lb.classList.add('open');document.body.style.overflow='hidden'}
 function close(){lb.classList.remove('open');document.body.style.overflow=''}
-document.querySelectorAll('[data-index]').forEach(el=>el.addEventListener('click',()=>open(+el.dataset.index)));
 lb.querySelector('.close').onclick=close;
 lb.querySelector('.prev').onclick=e=>{e.stopPropagation();show(cur-1)};
 lb.querySelector('.next').onclick=e=>{e.stopPropagation();show(cur+1)};
